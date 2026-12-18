@@ -1,0 +1,81 @@
+# .gitignore -- Capstone Edition 4
+# =====================================================================
+# LICENSED CONTENT -- NEVER COMMIT THESE, EVEN TO A PRIVATE REPO
+# gsclib045 / GPDK045 is licensed Cadence material. Committing it is a
+# licence breach, not an untidy repo.
+# =====================================================================
+*.lib
+*.db
+*.lef
+*.gds
+*.cdl
+*.tcelllib
+gsclib045/
+gpdk045/
+**/lib/
+**/libs/
+
+# =====================================================================
+# TOOL WORK DIRECTORIES -- regenerable, and large
+# =====================================================================
+work/
+transcript
+vsim.wlf
+modelsim.ini
+fv/
+genus_*/
+*_genus/
+tessent_work/
+tessent_logs/
+simulation_outdir/
+tsdb_outdir/
+work_post_mbist/
+*.log~
+*.cmd
+outputs/
+05_synth/outputs/
+libraries/
+modus_work/
+tbdata/
+.simvision/
+INCA_libs/
+
+# =====================================================================
+# WAVEFORMS AND BIG DUMPS -- regenerate them, do not store them
+# =====================================================================
+*.vcd
+*.wlf
+*.fsdb
+*.vpd
+*.shm/
+*.trn
+*.dsn
+
+# =====================================================================
+# SIMULATION ARTIFACTS AND LOCAL PACKAGES
+# =====================================================================
+sim_bridge
+sim_bridge.exe
+*.zip
+uart_spi_bridge_dft_rtl/
+
+# =====================================================================
+# EDITOR AND OS NOISE
+# =====================================================================
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.vscode/
+.idea/
+__pycache__/
+*.pyc
+
+
+# Exclude zip archives
+*.zip
+
+out/
+*.vvp
+# Local library copies
+library/

@@ -1,0 +1,455 @@
+Starting Modus DFT Software Solution Tcl UI.
+Type "exit" to return to your previous environment.
+Only command-line mode will be available during this Modus session.
+
+ 
+Copyright (C) 2002-2020 Cadence Design Systems Inc. All Rights Reserved. 
+Cadence and the Cadence logo are registered trademarks and Modus is a trademark 
+of Cadence Design Systems, Inc. in the United States and other countries.
+
+Type 'help legal_notices' for third party license notices. 
+
+Version : 20.12-s002_1, built Feb 26 2021 (linux26_64)
+Options : -file runmodus.atpg.tcl
+Date    : Sun, November 22 16:21:41 2026
+Host    : l210.vlsilab.iiitdm.ac.in (x86_64 Linux 4.18.0-425.3.1.el8.x86_64) (24*13th Gen Intel(R) Core(TM) i9-13900 36864KB)
+OS      : Red Hat Enterprise Linux release 8.7 (Ootpa)
+No DISPLAY environment variable set.
+GUI mode requires a valid DISPLAY.
+
+#@ Processing -files option
+@modus:root:/ 1>  source runmodus.atpg.tcl
+#@ Begin verbose source runmodus.atpg.tcl
+@file(runmodus.atpg.tcl) 13: set_db workdir /home/l210/L210/work/Student/EC23I2006/vttd_capstone_project/06_atpg/modus_atpg;
+@file(runmodus.atpg.tcl) 14: set   WORKDIR [get_db workdir]
+@file(runmodus.atpg.tcl) 17: set_option stdout     summary;                                # Only print a summary for each command to the terminal
+@file(runmodus.atpg.tcl) 19: set ::env(CDS_LIC_REPORT) yes
+@file(runmodus.atpg.tcl) 21: source  $::env(Install_Dir)/bin/64bit/test_checks.tcl;    # Load test_checks.tcl from Modus installation - provides check_log below
+#@ Begin verbose source /home/install/MODUS201/tools.lnx86/tb/bin/64bit/test_checks.tcl
+@file(/home/install/MODUS201/tools.lnx86/tb/bin/64bit/test_checks.tcl) 4: proc check_log {infile}  {
+
+    global STOP_ON_MSG_SEV
+    global LOGDIR
+
+    set SEPARATOR "-------------------------------------------------------------------------------"
+
+    puts $SEPARATOR
+
+    if { [info exists LOGDIR] } {
+       # Get LOGDIR from global variable - Do Nothing
+    } else {
+       # Default value
+       set LOGDIR [get_db workdir]/testresults/logs
+    }
+
+    if { [info exists STOP_ON_MSG_SEV] } {
+       # Get STOP_ON_MSG_SEV from global variable
+
+       # Verify set to valid value
+        if { $STOP_ON_MSG_SEV eq "ERROR" } {
+           # Continue Valid
+       } elseif { $STOP_ON_MSG_SEV eq "WARNING_SEVERE" } {
+          # Continue Valid
+       } elseif { $STOP_ON_MSG_SEV eq "WARNING" } {
+          # Continue Valid
+       } else {
+          puts "ERROR: Global variable STOP_ON_MSG_SEV set to invalid value $STOP_ON_MSG_SEV. Valid values are WARNING, WARNING_SEVERE, or ERROR."
+          exit -1
+       }
+
+    } else {
+       # Do Nothing if global variable not set
+       puts "WARNING: check_log proc is ignored. STOP_ON_MSG_SEV not set. "
+       return 0
+    }
+
+
+   puts "Checking Log: $infile"
+
+   if [ file exists $LOGDIR/$infile ] {
+      #---------------------------------------------------
+      # tac   - Print file in reverse to allow only looking at last log if appended
+      # sed   - Stop printing when (TDA-009) found. Used to identify start of last log if logs are appended
+      # egrep - Lines conntaining "ERROR (???-???): ?..."
+      #
+      # egrep/grep uses its exit status to indicate presence/absence of a match. If no matches the exit status is 1
+      # Tcl's exec treats any non-zero exist status as an execption.
+      # Therfore a catch is used to store the results in a variable.
+      #
+      # Do not look for "ERROR" at start of line because "-log summary" includes only a summary which includes the number of messages first.
+      # The space detailed characters in the search string are intended to prevent detecting design nodes containing the string.
+      #---------------------------------------------------
+
+      # Always check for Errors (always stop on errors)
+      # matchStatus = 0 if command succeeded = found a match for egrep
+      set matchStatus [catch {exec tac $LOGDIR/$infile | sed -e {/(TDA-009):/q} | egrep {ERROR \([A-Z]+-[0-9]+\): .+}}]
+      if {$matchStatus == 0} {
+         puts "ERROR found. STOP_ON_MSG_SEVERITY exceeded. Processing Terminated."
+         exit -1
+      }
+      #--------------------------------------------------
+      # Check for Warning Severe if set to WARNING_SEVERE or WARNING (otherwise don't stop)
+      if {($STOP_ON_MSG_SEV eq "WARNING_SEVERE") || ($STOP_ON_MSG_SEV eq "WARNING")} {
+         set matchStatus [catch {exec tac $LOGDIR/$infile | sed -e {/(TDA-009):/q} | egrep {WARNING \([A-Z]+-[0-9]+\): \[Severe\] .+}}]
+         if {$matchStatus == 0} {
+            puts "WARNING \[Severe\] found. STOP_ON_MSG_SEVERITY exceeded. Processing Terminated."
+            exit -1
+         }
+      }
+      #---------------------------------------------------
+      # Check for Warning if set to Warning (otherwise don't stop)
+      if {$STOP_ON_MSG_SEV eq "WARNING"} {
+         set matchStatus [catch {exec tac $LOGDIR/$infile | sed -e {/(TDA-009):/q} | egrep {WARNING \([A-Z]+-[0-9]+\): .+}}]
+         if {$matchStatus == 0} {
+            puts "WARNING found. STOP_ON_MSG_SEVERITY exceeded. Processing Terminated."
+            exit -1
+         }
+      }
+      #---------------------------------------------------
+      # STOP_ON_MSG_SEV not exceeded, continue processing
+      puts "STOP_ON_MSG_SEVERITY not exceeded. Processing Continues."
+      puts $SEPARATOR
+      return 0
+
+   } else {
+       puts "ERROR: check_log unable to find specified log at $LOGDIR/$infile"
+       exit -1
+   }
+
+}
+#@ End verbose source /home/install/MODUS201/tools.lnx86/tb/bin/64bit/test_checks.tcl
+@file(runmodus.atpg.tcl) 22: set STOP_ON_MSG_SEV ERROR;                                # Messagee severity for check_log to stop at (ERROR, WARNING_SEVERE, WARNING)
+@file(runmodus.atpg.tcl) 23: set LOGDIR          $WORKDIR/testresults/logs;            # Location of logs for check_log
+@file(runmodus.atpg.tcl) 25: file delete -force $WORKDIR/tbdata;                       # Delete Test Database
+@file(runmodus.atpg.tcl) 26: file delete -force $WORKDIR/testresults;                  # Delete Test Output Files/Logs
+@file(runmodus.atpg.tcl) 33: build_model \
+    -cell	 uart_spi_bridge \
+    -techlib	 /home/l210/L210/work/Student/EC23I2006/vttd_capstone_project/libraries/gsclib045_all_v4.8/GSCLIB045/verilog/slow_vdd1v0_basicCells.v \
+    -designsource	 $WORKDIR/uart_spi_bridge.test_netlist.v \
+    -allowmissingmodules	 yes \
+
+check_log log_build_model
+INFO (TUI-772): The command 'build_model' will release the currently acquired resources. Please set the context and circuit state after completion of the command. [end TUI_772] 
+
+Starting Command: build_model 
+INFO (TDA-014): Cadence(R) Modus(TM) DFT Software Solution, Version 20.12-s002_1, built Feb 26 2021 (linux26_64) [end TDA_014]
+INFO (TDA-009): Options/Values information.
+            (options marked with '*' have program generated values,
+             options marked with '+' were specified to default.)
+
+            -WORKDIR /home/l210/L210/work/Student/EC23I2006/vttd_capstone_project/06_atpg/modus_atpg
+
+            -designtop uart_spi_bridge
+            -TECHLIB /home/l210/L210/work/Student/EC23I2006/vttd_capstone_project/libraries/gsclib045_all_v4.8/GSCLIB045/verilog/slow_vdd1v0_basicCells.v
+            -allowmissingmodules yes
+            -LOGFILE /home/l210/L210/work/Student/EC23I2006/vttd_capstone_project/06_atpg/modus_atpg/testresults/logs/log_build_model_112226162143-588934000
+            -STDOUT summary
+            -DESIGNSOURCE /home/l210/L210/work/Student/EC23I2006/vttd_capstone_project/06_atpg/modus_atpg/uart_spi_bridge.test_netlist.v
+[end TDA_009]
+
+
+-------------------------------------------------------------------------------
+*                      Message Summary                                        *
+-------------------------------------------------------------------------------
+ Count  Number             First Instance of Message Text
+------- ------             ------------------------------
+
+  INFO Messages...
+      1 INFO (TEI-195): Build Model - Controller starting:  
+      1 INFO (TEI-196): Build Model - Hierarchical Model Build starting:  
+      1 INFO (TEI-197): Build Model - Hierarchical Model Build completed.  
+      1 INFO (TEI-198): Build Model - Flat Model Build starting:  
+      1 INFO (TEI-199): Build Model - Flat Model Build completed.   
+      1 INFO (TEI-200): Build Model - Controller completed.  
+      1 INFO (TFW-117): Modus checked out a modus_atpg license.   
+      1 INFO (TFW-119): Modus checked in a modus_atpg license.   
+      1 INFO (TLM-055): Design Summary
+
+  WARNING Messages...
+     21 WARNING (TEI-142): All pins on net 'n_1197' of 'cell uart_spi_bridge' appear to be sources. This may cause creation of Verilog patterns with scanformat of parallel to fail. Cell contents file: '/home/l210/L210/work/Student/EC23I2006/vttd_capstone_project/06_atpg/modus_atpg/uart_spi_bridge.test_netlist.v'.   
+   2688 WARNING (TEI-143): All pins on net 'BIST_ALGO_MODE0' of 'cell uart_spi_bridge' appear to be sinks. This may cause creation of Verilog patterns with scanformat of parallel to fail. Cell contents file: '/home/l210/L210/work/Student/EC23I2006/vttd_capstone_project/06_atpg/modus_atpg/uart_spi_bridge.test_netlist.v'.   
+     67 WARNING (TEI-160): Instance 'u_rx_fifo_u_mem_u_sram_macro' in 'cell uart_spi_bridge' refers to undefined 'cell ram_256x16A'. The cell will be created since blackbox=yes was specified. Cell contents file: '/home/l210/L210/work/Student/EC23I2006/vttd_capstone_project/06_atpg/modus_atpg/uart_spi_bridge.test_netlist.v'.   
+      1 WARNING (TEI-192): 'cell ram_256x16A' appears to be a RAM or ROM but the cell name fails syntax checking. Use RAM_A02_D005_RWBS for 2 address bits, 5 data bits, and 4 ports (read-only, write-only, read/write and reset respectively). The simulation function is set to unknown.   
+    231 WARNING (TLM-105): Multi-source net 'BIST_COLLAR_HOLD' of 'cell uart_spi_bridge' has no dotting function(DFN) properties specified. Input option 'defaultDFN' set to 'T' is used to model the net.   
+   2799 WARNING (TLM-117): TIEX is generated for sourceless net 'BIST_ALGO_MODE0' in 'cell uart_spi_bridge' based on input option 'defaultTIE' set to 'X'.   
+     27 WARNING (TLM-140): Cell 'sffr' has output and/or inout pins with no internal net. TIEX generated to drive pin 'Q' and all similar pins.   
+
+  WARNING [Severe] Messages...
+     67 WARNING (TEI-010): [Severe] Module 'mux21' is undefined. The module will be defined as a black box.  
+
+ For a detailed explanation of a message and a suggested user response execute 'msgHelp <message id>'.  For example: msgHelp TDA-009
+
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+Checking Log: log_build_model
+STOP_ON_MSG_SEVERITY not exceeded. Processing Continues.
+-------------------------------------------------------------------------------
+@file(runmodus.atpg.tcl) 44: build_testmode \
+    -testmode	 FULLSCAN \
+    -assignfile	 $WORKDIR/uart_spi_bridge.FULLSCAN.pinassign \
+    -modedef	 FULLSCAN \
+    -allowflushedmeasures	 yes \
+ 
+Starting Command: build_testmode 
+INFO (TDA-014): Cadence(R) Modus(TM) DFT Software Solution, Version 20.12-s002_1, built Feb 26 2021 (linux26_64) [end TDA_014]
+INFO (TDA-009): Options/Values information.
+            (options marked with '*' have program generated values,
+             options marked with '+' were specified to default.)
+
+            -WORKDIR /home/l210/L210/work/Student/EC23I2006/vttd_capstone_project/06_atpg/modus_atpg
+            -TESTMODE FULLSCAN
+
+            -ASSIGNFILE /home/l210/L210/work/Student/EC23I2006/vttd_capstone_project/06_atpg/modus_atpg/uart_spi_bridge.FULLSCAN.pinassign
+            -LOGFILE /home/l210/L210/work/Student/EC23I2006/vttd_capstone_project/06_atpg/modus_atpg/testresults/logs/log_build_testmode_FULLSCAN_112226162150-587875000
+            -MODEDEF FULLSCAN
+            -STDOUT summary
+          + -allowflushedmeasures yes
+[end TDA_009]
+
+
+-------------------------------------------------------------------------------
+*                      Message Summary                                        *
+-------------------------------------------------------------------------------
+ Count  Number             First Instance of Message Text
+------- ------             ------------------------------
+
+  INFO Messages...
+      1 INFO (TFW-117): Modus checked out a modus_atpg license.   
+      1 INFO (TFW-119): Modus checked in a modus_atpg license.   
+      1 INFO (THM-814): Testmode contains  0.37% active logic, 99.63% inactive logic and  0.00% constraint logic.    
+      1 INFO (TTM-359): There are 3 scan chains which are only observable.   
+      1 INFO (TTM-387): A default scanop sequence will be generated.    
+      1 INFO (TTM-391): A default modeinit sequence will be generated.    
+
+  WARNING Messages...
+      1 WARNING (TTM-347): There is less than 96 percent active logic in this test mode.  Global fault
+      1 WARNING (TTM-809): Test mode FULLSCAN has been created, WARNINGs have been generated -
+
+ For a detailed explanation of a message and a suggested user response execute 'msgHelp <message id>'.  For example: msgHelp TDA-009
+
+-------------------------------------------------------------------------------
+@file(runmodus.atpg.tcl) 50: check_log log_build_testmode_FULLSCAN
+-------------------------------------------------------------------------------
+Checking Log: log_build_testmode_FULLSCAN
+STOP_ON_MSG_SEVERITY not exceeded. Processing Continues.
+-------------------------------------------------------------------------------
+@file(runmodus.atpg.tcl) 55: report_test_structures \
+    -testmode	 FULLSCAN \
+    -reportscanchain	 all \
+ 
+Starting Command: report_test_structures 
+INFO (TDA-014): Cadence(R) Modus(TM) DFT Software Solution, Version 20.12-s002_1, built Feb 26 2021 (linux26_64) [end TDA_014]
+INFO (TDA-009): Options/Values information.
+            (options marked with '*' have program generated values,
+             options marked with '+' were specified to default.)
+
+            -WORKDIR /home/l210/L210/work/Student/EC23I2006/vttd_capstone_project/06_atpg/modus_atpg
+            -TESTMODE FULLSCAN
+
+            -LOGFILE /home/l210/L210/work/Student/EC23I2006/vttd_capstone_project/06_atpg/modus_atpg/testresults/logs/log_report_test_structures_FULLSCAN_112226162156-376391000
+            -STDOUT summary
+            -reportscanchain all
+[end TDA_009]
+
+
+-------------------------------------------------------------------------------
+*                      Message Summary                                        *
+-------------------------------------------------------------------------------
+ Count  Number             First Instance of Message Text
+------- ------             ------------------------------
+
+  INFO Messages...
+      1 INFO (TFW-117): Modus checked out a modus_atpg license.   
+      1 INFO (TFW-119): Modus checked in a modus_atpg license.   
+      1 INFO (TLM-055): Design Summary
+
+ For a detailed explanation of a message and a suggested user response execute 'msgHelp <message id>'.  For example: msgHelp TDA-009
+
+-------------------------------------------------------------------------------
+@file(runmodus.atpg.tcl) 59: check_log log_report_test_structures_FULLSCAN
+-------------------------------------------------------------------------------
+Checking Log: log_report_test_structures_FULLSCAN
+STOP_ON_MSG_SEVERITY not exceeded. Processing Continues.
+-------------------------------------------------------------------------------
+@file(runmodus.atpg.tcl) 64: verify_test_structures \
+    -messagecount	 TSV-016=10,TSV-024=10,TSV-315=10,TSV-027=10 \
+    -testmode	 FULLSCAN \
+    -xclockanalysis	 yes \
+ 
+Starting Command: verify_test_structures 
+INFO (TDA-014): Cadence(R) Modus(TM) DFT Software Solution, Version 20.12-s002_1, built Feb 26 2021 (linux26_64) [end TDA_014]
+INFO (TDA-009): Options/Values information.
+            (options marked with '*' have program generated values,
+             options marked with '+' were specified to default.)
+
+            -WORKDIR /home/l210/L210/work/Student/EC23I2006/vttd_capstone_project/06_atpg/modus_atpg
+            -TESTMODE FULLSCAN
+
+            -messagecount TSV-016=10,TSV-024=10,TSV-315=10,TSV-027=10
+            -xclockanalysis yes
+            -LOGFILE /home/l210/L210/work/Student/EC23I2006/vttd_capstone_project/06_atpg/modus_atpg/testresults/logs/log_verify_test_structures_FULLSCAN_112226162200-145538000
+            -STDOUT summary
+[end TDA_009]
+
+
+-------------------------------------------------------------------------------
+*                      Message Summary                                        *
+-------------------------------------------------------------------------------
+ Count  Number             First Instance of Message Text
+------- ------             ------------------------------
+
+  INFO Messages...
+      1 INFO (TFW-117): Modus checked out a modus_atpg license.   
+      1 INFO (TFW-119): Modus checked in a modus_atpg license.   
+      1 INFO (TLM-055): Design Summary
+      1 INFO (TSV-006): Analyze test clocks' control of memory elements was invoked.  However, there are no active memory elements on the product under test.    
+      1 INFO (TSV-567): There are 0 controllable scan chains fed by Scan In (SI) primary inputs.    
+      1 INFO (TSV-568): There are 0 observable scan chains feeding to Scan Out (SO) primary outputs.    
+      1 INFO (TSV-569): There are 0 controllable scan chains fed by on-product Pattern Generator(s).    
+      1 INFO (TSV-570): There are 0 observable scan chains feeding to on-product Multiple-Input Signature Register (MISRs).    
+      1 INFO (TSV-900): verify_test_structures processing has started Sun Nov 22 16:22:00 2026     
+      1 INFO (TSV-908): verify_test_structures processing complete.    
+
+  WARNING Messages...
+    231 WARNING (TSV-193): In the Test Constraint state, three state net BIST_COLLAR_HOLD is sourced by block g39123__7410 and block drc_bufs65976.__iNsT0 which may simultaneously drive opposite values resulting in 3-state contention.    
+      3 WARNING (TSV-386): A Scan Out (SO) pin DFT_sdo_1 was not fed by a observable scan chain.    
+      3 WARNING (TSV-571): A Scan In (SI) pin DFT_sdi_1 does not feed to a Scan Out (SO), a Multiple-Input Signature Register (MISR) input, Pattern Generator or a controllable latch.    
+
+ For a detailed explanation of a message and a suggested user response execute 'msgHelp <message id>'.  For example: msgHelp TDA-009
+
+-------------------------------------------------------------------------------
+@file(runmodus.atpg.tcl) 69: check_log log_verify_test_structures_FULLSCAN
+-------------------------------------------------------------------------------
+Checking Log: log_verify_test_structures_FULLSCAN
+STOP_ON_MSG_SEVERITY not exceeded. Processing Continues.
+-------------------------------------------------------------------------------
+@file(runmodus.atpg.tcl) 74: build_faultmodel \
+    -includedynamic	 no \
+ 
+INFO (TUI-772): The command 'build_faultmodel' will release the currently acquired resources. Please set the context and circuit state after completion of the command. [end TUI_772] 
+
+Starting Command: build_faultmodel 
+INFO (TDA-014): Cadence(R) Modus(TM) DFT Software Solution, Version 20.12-s002_1, built Feb 26 2021 (linux26_64) [end TDA_014]
+INFO (TDA-009): Options/Values information.
+            (options marked with '*' have program generated values,
+             options marked with '+' were specified to default.)
+
+            -WORKDIR /home/l210/L210/work/Student/EC23I2006/vttd_capstone_project/06_atpg/modus_atpg
+
+            -LOGFILE /home/l210/L210/work/Student/EC23I2006/vttd_capstone_project/06_atpg/modus_atpg/testresults/logs/log_build_faultmodel_112226162204-948351000
+            -STDOUT summary
+            -includedynamic no
+[end TDA_009]
+
+
+-------------------------------------------------------------------------------
+*                      Message Summary                                        *
+-------------------------------------------------------------------------------
+ Count  Number             First Instance of Message Text
+------- ------             ------------------------------
+
+  INFO Messages...
+      1 INFO (TFM-099): Build Fault Model started.   
+      1 INFO (TFM-102): Creating faultModel file /home/l210/L210/work/Student/EC23I2006/vttd_capstone_project/06_atpg/modus_atpg/tbdata/faultModel.   
+      1 INFO (TFM-103): Creating faultStatus file /home/l210/L210/work/Student/EC23I2006/vttd_capstone_project/06_atpg/modus_atpg/tbdata/faultStatus.   
+      1 INFO (TFM-109): Build Fault Model has completed with highest level severity message of INFO.   
+      1 INFO (TFM-704): Maximum Global Test Coverage Statistics: 
+      1 INFO (TFW-117): Modus checked out a modus_atpg license.   
+      1 INFO (TFW-119): Modus checked in a modus_atpg license.   
+
+ For a detailed explanation of a message and a suggested user response execute 'msgHelp <message id>'.  For example: msgHelp TDA-009
+
+-------------------------------------------------------------------------------
+@file(runmodus.atpg.tcl) 77: check_log log_build_faultmodel
+-------------------------------------------------------------------------------
+Checking Log: log_build_faultmodel
+STOP_ON_MSG_SEVERITY not exceeded. Processing Continues.
+-------------------------------------------------------------------------------
+@file(runmodus.atpg.tcl) 82: create_logic_tests \
+    -experiment	 uart_spi_bridge_atpg \
+    -testmode	 FULLSCAN \
+
+check_log log_create_logic_tests_FULLSCAN_uart_spi_bridge_atpg
+Starting Command: create_logic_tests 
+INFO (TDA-014): Cadence(R) Modus(TM) DFT Software Solution, Version 20.12-s002_1, built Feb 26 2021 (linux26_64) [end TDA_014]
+INFO (TDA-009): Options/Values information.
+            (options marked with '*' have program generated values,
+             options marked with '+' were specified to default.)
+
+            -WORKDIR /home/l210/L210/work/Student/EC23I2006/vttd_capstone_project/06_atpg/modus_atpg
+            -TESTMODE FULLSCAN
+            -EXPERIMENT uart_spi_bridge_atpg
+
+            -LOGFILE /home/l210/L210/work/Student/EC23I2006/vttd_capstone_project/06_atpg/modus_atpg/testresults/logs/log_create_logic_tests_FULLSCAN_uart_spi_bridge_atpg_112226162209-040367000
+            -STDOUT summary
+[end TDA_009]
+
+
+-------------------------------------------------------------------------------
+*                      Message Summary                                        *
+-------------------------------------------------------------------------------
+ Count  Number             First Instance of Message Text
+------- ------             ------------------------------
+
+  INFO Messages...
+      1 INFO (TFW-117): Modus checked out a modus_atpg license.   
+      1 INFO (TFW-119): Modus checked in a modus_atpg license.   
+      1 INFO (TTC-107): There are no scan chains in this circuit, therefore no scan chain tests will be generated.   
+      2 INFO (TTC-110): Starting Static Logic Test generation                                            
+      1 INFO (TTC-112): The untestable limit of 100.00 has been reached.   
+      1 INFO (TTC-135): The pattern file (TBDbin) is empty.  No patterns have been saved for this experiment.  
+
+  WARNING Messages...
+      1 WARNING (TTC-018): verify_test_structures issued Warning messages related to Stored Pattern tests.  Poor test coverage may result.   
+
+ For a detailed explanation of a message and a suggested user response execute 'msgHelp <message id>'.  For example: msgHelp TDA-009
+
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+Checking Log: log_create_logic_tests_FULLSCAN_uart_spi_bridge_atpg
+STOP_ON_MSG_SEVERITY not exceeded. Processing Continues.
+-------------------------------------------------------------------------------
+@file(runmodus.atpg.tcl) 91: write_toggle_gram \
+    -experiment	 uart_spi_bridge_atpg \
+    -testmode	 FULLSCAN \
+
+#-------------------------------------------------------------------------------
+Starting Command: write_toggle_gram 
+INFO (TDA-014): Cadence(R) Modus(TM) DFT Software Solution, Version 20.12-s002_1, built Feb 26 2021 (linux26_64) [end TDA_014]
+INFO (TDA-009): Options/Values information.
+            (options marked with '*' have program generated values,
+             options marked with '+' were specified to default.)
+
+            -WORKDIR /home/l210/L210/work/Student/EC23I2006/vttd_capstone_project/06_atpg/modus_atpg
+            -TESTMODE FULLSCAN
+            -EXPERIMENT uart_spi_bridge_atpg
+
+            -LOGFILE /home/l210/L210/work/Student/EC23I2006/vttd_capstone_project/06_atpg/modus_atpg/testresults/logs/log_write_toggle_gram_FULLSCAN_uart_spi_bridge_atpg_112226162213-978843000
+            -STDOUT summary
+[end TDA_009]
+
+
+-------------------------------------------------------------------------------
+*                      Message Summary                                        *
+-------------------------------------------------------------------------------
+ Count  Number             First Instance of Message Text
+------- ------             ------------------------------
+
+  INFO Messages...
+      1 INFO (TFW-117): Modus checked out a modus_atpg license.   
+      1 INFO (TFW-119): Modus checked in a modus_atpg license.   
+
+  ERROR Messages...
+      1 ERROR (TBM-095): No scan chains found that are both observable and controllable in the current test mode 
+
+ For a detailed explanation of a message and a suggested user response execute 'msgHelp <message id>'.  For example: msgHelp TDA-009
+
+-------------------------------------------------------------------------------
+File 'runmodus.atpg.tcl' line 91: errors out.
+#@ End verbose source runmodus.atpg.tcl
+
+    while executing
+"source runmodus.atpg.tcl"
+    invoked from within
+"$_slaveInterp_ eval $evalCmd"
+@modus:root:/ 2> 

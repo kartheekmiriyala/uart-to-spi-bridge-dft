@@ -1,0 +1,11 @@
+mem_wrapper.v
+sync_fifo.v
+uart_rx.v
+uart_tx.v
+spi_master.v
+uart_spi_bridge.v
+uart_spi_bridge_rtl1_tessent_sib_1.v
+uart_spi_bridge_rtl1_tessent_sib_2.v
+uart_spi_bridge_rtl1_tessent_mbist_bap.v
+uart_spi_bridge_rtl1_tessent_mbist_c1_controller.v
+uart_spi_bridge_rtl1_tessent_mbist_c1_interface_m1.v

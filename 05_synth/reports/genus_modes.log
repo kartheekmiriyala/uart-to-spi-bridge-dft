@@ -1,0 +1,449 @@
+Cadence Genus(TM) Synthesis Solution.
+Copyright 2021 Cadence Design Systems, Inc. All rights reserved worldwide.
+Cadence and the Cadence logo are registered trademarks and Genus is a trademark
+of Cadence Design Systems, Inc. in the United States and other countries.
+
+Version: 20.11-s111_1, built Mon Apr 26 02:27:38 PDT 2021
+Options: -files scripts/report_timing_modes.tcl -log reports/genus_modes.log 
+Date:    Sun Nov 15 17:23:01 2026
+Host:    l210.vlsilab.iiitdm.ac.in (x86_64 w/Linux 4.18.0-425.3.1.el8.x86_64) (24cores*32cpus*1physical cpu*13th Gen Intel(R) Core(TM) i9-13900 36864KB) (15884256KB)
+PID:     735690
+OS:      Red Hat Enterprise Linux release 8.7 (Ootpa)
+
+Checking out license: Genus_Synthesis (3 seconds elapsed).
+
+
+***********************************************************************************************************
+***********************************************************************************************************
+
+
+
+Loading tool scripts...
+Finished loading tool scripts (14 seconds elapsed).
+
+#@ Processing -files option
+@genus 1> source scripts/report_timing_modes.tcl
+#@ Begin verbose source ./scripts/report_timing_modes.tcl
+@file(report_timing_modes.tcl) 8: set_db / .information_level 7
+  Setting attribute of root '/': 'information_level' = 7
+@file(report_timing_modes.tcl) 9: set TOP_MODULE "uart_spi_bridge"
+@file(report_timing_modes.tcl) 12: if {[info exists env(BASE_DIR)]} {
+    set BASE_DIR $env(BASE_DIR)
+} else {
+    set BASE_DIR "/home/l210/L210/work/Student/EC23I2006/vttd_capstone_project"
+}
+@file(report_timing_modes.tcl) 18: set SYNTH_DIR "$BASE_DIR/05_synth"
+@file(report_timing_modes.tcl) 19: set LIB_DIR   "$BASE_DIR/libraries"
+@file(report_timing_modes.tcl) 21: set STD_LIB "$LIB_DIR/standard_cells/adk.lib"
+@file(report_timing_modes.tcl) 22: set MEM_LIB "$LIB_DIR/memories/ram_256x16A_slow_syn.lib"
+@file(report_timing_modes.tcl) 24: puts "======================================================================"
+======================================================================
+@file(report_timing_modes.tcl) 25: puts "  CADENCE GENUS MULTI-MODE TIMING AUDIT"
+  CADENCE GENUS MULTI-MODE TIMING AUDIT
+@file(report_timing_modes.tcl) 26: puts "  Design Netlist : $SYNTH_DIR/netlist_scan.v"
+  Design Netlist : /home/l210/L210/work/Student/EC23I2006/vttd_capstone_project/05_synth/netlist_scan.v
+@file(report_timing_modes.tcl) 27: puts "  Standard Lib   : $STD_LIB"
+  Standard Lib   : /home/l210/L210/work/Student/EC23I2006/vttd_capstone_project/libraries/standard_cells/adk.lib
+@file(report_timing_modes.tcl) 28: puts "  Memory Lib     : $MEM_LIB"
+  Memory Lib     : /home/l210/L210/work/Student/EC23I2006/vttd_capstone_project/libraries/memories/ram_256x16A_slow_syn.lib
+@file(report_timing_modes.tcl) 29: puts "======================================================================"
+======================================================================
+@file(report_timing_modes.tcl) 31: read_libs [list $STD_LIB $MEM_LIB]
+
+Threads Configured:6
+Info    : Missing library level attribute. [LBR-516]
+        : Nominal Condition 'nom_temperature' is not defined in timing library. Assuming default value '1.000000'. Setting this attribute is recommended as it can impact timing and SI results. (File /home/l210/L210/work/Student/EC23I2006/vttd_capstone_project/libraries/standard_cells/adk.lib)
+Info    : Missing library level attribute. [LBR-516]
+        : slew_derate_from_library not specified in the library, using .lib default of 1. (File /home/l210/L210/work/Student/EC23I2006/vttd_capstone_project/libraries/standard_cells/adk.lib, Line 33)
+Info    : Missing a function attribute in the output pin definition. [LBR-518]
+        : Functionality is missing at pin 'QB' for the cell 'nck_sffr'. (File /home/l210/L210/work/Student/EC23I2006/vttd_capstone_project/libraries/standard_cells/adk.lib, Line 17028)
+Info    : Missing a function attribute in the output pin definition. [LBR-518]
+        : Functionality is missing at pin 'QB' for the cell 'nck_sffs'. (File /home/l210/L210/work/Student/EC23I2006/vttd_capstone_project/libraries/standard_cells/adk.lib, Line 17692)
+Info    : Missing a function attribute in the output pin definition. [LBR-518]
+        : Functionality is missing at pin 'QB' for the cell 'nck_sffsr'. (File /home/l210/L210/work/Student/EC23I2006/vttd_capstone_project/libraries/standard_cells/adk.lib, Line 18490)
+Info    : An unsupported construct was detected in this library. [LBR-40]
+        : Unknown Liberty attribute 'library_features' encountered. Ignoring (File /home/l210/L210/work/Student/EC23I2006/vttd_capstone_project/libraries/memories/ram_256x16A_slow_syn.lib, Line 192)
+        : Check to see if this construct is really needed for synthesis. Many liberty constructs are not actually required.
+
+  Message Summary for Library both libraries:
+  *******************************************
+  Missing a function attribute in the output pin definition. [LBR-518]: 3
+  Missing library level attribute. [LBR-516]: 2
+  An unsupported construct was detected in this library. [LBR-40]: 1
+  *******************************************
+ 
+            Reading file '/home/l210/L210/work/Student/EC23I2006/vttd_capstone_project/libraries/standard_cells/adk.lib'
+            Reading file '/home/l210/L210/work/Student/EC23I2006/vttd_capstone_project/libraries/memories/ram_256x16A_slow_syn.lib'
+Warning : Libraries have inconsistent nominal operating conditions. In the Liberty library, there are attributes called nom_voltage, nom_process and nom_temperature. Genus reports the message, if the respective values of the 2 given .libs differ. [LBR-38]
+        : The libraries are 'adk_typ' and 'ram_256x16_slow'.
+        : This is a common source of delay calculation confusion and should be avoided.
+Info    : Created nominal operating condition. [LBR-412]
+        : Operating condition '_nominal_' was created for the PVT values (1.000000, 1.800000, 1.000000) in library 'adk.lib'.
+        : The nominal operating condition is represented, either by the nominal PVT values specified in the library source (via nom_process,nom_voltage and nom_temperature respectively), or by the default PVT values (1.0,1.0,1.0).
+Info    : Created nominal operating condition. [LBR-412]
+        : Operating condition '_nominal_' was created for the PVT values (1.000000, 1.080000, 125.000000) in library 'ram_256x16A_slow_syn.lib'.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'ram_256x16A/Q[0]' has no function.
+        : If the remainder of this library cell's semantic checks are successful, it will be considered as a timing-model (because one of its outputs does not have a valid function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'ram_256x16A/Q[1]' has no function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'ram_256x16A/Q[2]' has no function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'ram_256x16A/Q[3]' has no function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'ram_256x16A/Q[4]' has no function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'ram_256x16A/Q[5]' has no function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'ram_256x16A/Q[6]' has no function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'ram_256x16A/Q[7]' has no function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'ram_256x16A/Q[8]' has no function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'ram_256x16A/Q[9]' has no function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'ram_256x16A/Q[10]' has no function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'ram_256x16A/Q[11]' has no function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'ram_256x16A/Q[12]' has no function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'ram_256x16A/Q[13]' has no function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'ram_256x16A/Q[14]' has no function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'ram_256x16A/Q[15]' has no function.
+Warning : Libcell has no area attribute.  Defaulting to 0 area. [LBR-43]
+        : Assigning 0 area to library cell 'adk_typ/iopad'.
+        : Specify a valid area value for the libcell.
+Warning : Libcell has no area attribute.  Defaulting to 0 area. [LBR-43]
+        : Assigning 0 area to library cell 'adk_typ/iopad_pull0_io'.
+Warning : Libcell has no area attribute.  Defaulting to 0 area. [LBR-43]
+        : Assigning 0 area to library cell 'adk_typ/opad'.
+Warning : Libcell has no area attribute.  Defaulting to 0 area. [LBR-43]
+        : Assigning 0 area to library cell 'adk_typ/opad_and'.
+Warning : Libcell has no area attribute.  Defaulting to 0 area. [LBR-43]
+        : Assigning 0 area to library cell 'adk_typ/ipad'.
+Warning : Libcell has no area attribute.  Defaulting to 0 area. [LBR-43]
+        : Assigning 0 area to library cell 'adk_typ/ipad_buf'.
+Warning : The specified pin is invalid. [LBR-146]
+        : Pin 'IQ2' is used in output pin function, but does not exist in cell 'sync_cell'
+        : Specify the pin name which is an input pin and exist in the cell.
+Info    : Could not parse a library pin's function statement. [LBR-42]
+        : Could not parse function string 'IQ2' for pin 'sync_cell/O' in library 'adk.lib'.
+        : Check the pin's function statement in the library source.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'sync_cell/O' has no function.
+Warning : The specified pin is invalid. [LBR-146]
+        : Pin 'IQ2' is used in output pin function, but does not exist in cell 'sync_cell'
+Info    : Could not parse a library pin's function statement. [LBR-42]
+        : Could not parse function string 'IQ2' for pin 'sync_cell/O' in library 'adk.lib'.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'sync_cell/O' has no function.
+Warning : The specified pin is invalid. [LBR-146]
+        : Pin 'IQ2' is used in output pin function, but does not exist in cell 'scan_sync_cell'
+Info    : Could not parse a library pin's function statement. [LBR-42]
+        : Could not parse function string 'IQ2' for pin 'scan_sync_cell/O' in library 'adk.lib'.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'scan_sync_cell/O' has no function.
+Warning : The specified pin is invalid. [LBR-146]
+        : Pin 'IQ2' is used in output pin function, but does not exist in cell 'scan_sync_cell'
+Info    : Could not parse a library pin's function statement. [LBR-42]
+        : Could not parse function string 'IQ2' for pin 'scan_sync_cell/O' in library 'adk.lib'.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'scan_sync_cell/O' has no function.
+Warning : The specified pin is invalid. [LBR-146]
+        : Pin 'IQ2' is used in output pin function, but does not exist in cell 'sync_cell_rst'
+Info    : Could not parse a library pin's function statement. [LBR-42]
+        : Could not parse function string 'IQ2' for pin 'sync_cell_rst/O' in library 'adk.lib'.
+Warning : The specified pin is invalid. [LBR-146]
+        : Pin 'IQ2' is used in output pin function, but does not exist in cell 'sync_cell_rst'
+Info    : Could not parse a library pin's function statement. [LBR-42]
+        : Could not parse function string 'IQ2' for pin 'sync_cell_rst/O' in library 'adk.lib'.
+Warning : The specified pin is invalid. [LBR-146]
+        : Pin 'IQ2' is used in output pin function, but does not exist in cell 'scan_sync_cell_rst'
+Info    : Could not parse a library pin's function statement. [LBR-42]
+        : Could not parse function string 'IQ2' for pin 'scan_sync_cell_rst/O' in library 'adk.lib'.
+Warning : The specified pin is invalid. [LBR-146]
+        : Pin 'IQ2' is used in output pin function, but does not exist in cell 'scan_sync_cell_rst'
+Info    : Could not parse a library pin's function statement. [LBR-42]
+        : Could not parse function string 'IQ2' for pin 'scan_sync_cell_rst/O' in library 'adk.lib'.
+Warning : The specified pin is invalid. [LBR-146]
+        : Pin 'IQ2' is used in output pin function, but does not exist in cell 'sync_cell_set'
+Info    : Could not parse a library pin's function statement. [LBR-42]
+        : Could not parse function string 'IQ2' for pin 'sync_cell_set/O' in library 'adk.lib'.
+Warning : The specified pin is invalid. [LBR-146]
+        : Pin 'IQ2' is used in output pin function, but does not exist in cell 'sync_cell_set'
+Info    : Could not parse a library pin's function statement. [LBR-42]
+        : Could not parse function string 'IQ2' for pin 'sync_cell_set/O' in library 'adk.lib'.
+Warning : The specified pin is invalid. [LBR-146]
+        : Pin 'IQ2' is used in output pin function, but does not exist in cell 'scan_sync_cell_set'
+Info    : Could not parse a library pin's function statement. [LBR-42]
+        : Could not parse function string 'IQ2' for pin 'scan_sync_cell_set/O' in library 'adk.lib'.
+Warning : The specified pin is invalid. [LBR-146]
+        : Pin 'IQ2' is used in output pin function, but does not exist in cell 'scan_sync_cell_set'
+Info    : Could not parse a library pin's function statement. [LBR-42]
+        : Could not parse function string 'IQ2' for pin 'scan_sync_cell_set/O' in library 'adk.lib'.
+Warning : The specified pin is invalid. [LBR-146]
+        : Pin 'IQ2' is used in output pin function, but does not exist in cell 'sync_cell_set_rst'
+Info    : Could not parse a library pin's function statement. [LBR-42]
+        : Could not parse function string 'IQ2' for pin 'sync_cell_set_rst/O' in library 'adk.lib'.
+Warning : The specified pin is invalid. [LBR-146]
+        : Pin 'IQ2' is used in output pin function, but does not exist in cell 'sync_cell_set_rst'
+Info    : Could not parse a library pin's function statement. [LBR-42]
+        : Could not parse function string 'IQ2' for pin 'sync_cell_set_rst/O' in library 'adk.lib'.
+Warning : The specified pin is invalid. [LBR-146]
+        : Pin 'IQ2' is used in output pin function, but does not exist in cell 'scan_sync_cell_set_rst'
+Info    : Could not parse a library pin's function statement. [LBR-42]
+        : Could not parse function string 'IQ2' for pin 'scan_sync_cell_set_rst/O' in library 'adk.lib'.
+Warning : The specified pin is invalid. [LBR-146]
+        : Pin 'IQ2' is used in output pin function, but does not exist in cell 'scan_sync_cell_set_rst'
+Info    : Could not parse a library pin's function statement. [LBR-42]
+        : Could not parse function string 'IQ2' for pin 'scan_sync_cell_set_rst/O' in library 'adk.lib'.
+Warning : The specified pin is invalid. [LBR-146]
+        : Pin 'IQ2' is used in output pin function, but does not exist in cell 'nck_sync_cell'
+Info    : Could not parse a library pin's function statement. [LBR-42]
+        : Could not parse function string 'IQ2' for pin 'nck_sync_cell/O' in library 'adk.lib'.
+Warning : The specified pin is invalid. [LBR-146]
+        : Pin 'IQ2' is used in output pin function, but does not exist in cell 'nck_sync_cell'
+Info    : Could not parse a library pin's function statement. [LBR-42]
+        : Could not parse function string 'IQ2' for pin 'nck_sync_cell/O' in library 'adk.lib'.
+Warning : The specified pin is invalid. [LBR-146]
+        : Pin 'IQ2' is used in output pin function, but does not exist in cell 'nck_scan_sync_cell'
+Info    : Could not parse a library pin's function statement. [LBR-42]
+        : Could not parse function string 'IQ2' for pin 'nck_scan_sync_cell/O' in library 'adk.lib'.
+Warning : The specified pin is invalid. [LBR-146]
+        : Pin 'IQ2' is used in output pin function, but does not exist in cell 'nck_scan_sync_cell'
+Info    : Could not parse a library pin's function statement. [LBR-42]
+        : Could not parse function string 'IQ2' for pin 'nck_scan_sync_cell/O' in library 'adk.lib'.
+@file(report_timing_modes.tcl) 32: read_hdl -v2001 "$SYNTH_DIR/netlist_scan.v"
+            Reading Verilog file '/home/l210/L210/work/Student/EC23I2006/vttd_capstone_project/05_synth/netlist_scan.v'
+@file(report_timing_modes.tcl) 33: elaborate $TOP_MODULE
+Info    : Mismatch in unateness between 'timing_sense' attribute and the function. [LBR-155]
+        : 'timing_sense' attribute between pin 'CI' and 'S' in libcell 'fadd1' is 'pos_unate', but unateness determined from function is 'non_unate'.
+        : The 'timing_sense' attribute will be respected.
+Info    : Mismatch in unateness between 'timing_sense' attribute and the function. [LBR-155]
+        : 'timing_sense' attribute between pin 'CI' and 'S' in libcell 'fadd1' is 'neg_unate', but unateness determined from function is 'non_unate'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'CI' and 'S' in libcell 'fadd1'.
+        : Setting the 'timing_sense' to non_unate.
+Info    : Mismatch in unateness between 'timing_sense' attribute and the function. [LBR-155]
+        : 'timing_sense' attribute between pin 'B' and 'S' in libcell 'fadd1' is 'pos_unate', but unateness determined from function is 'non_unate'.
+Info    : Mismatch in unateness between 'timing_sense' attribute and the function. [LBR-155]
+        : 'timing_sense' attribute between pin 'B' and 'S' in libcell 'fadd1' is 'neg_unate', but unateness determined from function is 'non_unate'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'B' and 'S' in libcell 'fadd1'.
+Info    : Mismatch in unateness between 'timing_sense' attribute and the function. [LBR-155]
+        : 'timing_sense' attribute between pin 'A' and 'S' in libcell 'fadd1' is 'pos_unate', but unateness determined from function is 'non_unate'.
+Info    : Mismatch in unateness between 'timing_sense' attribute and the function. [LBR-155]
+        : 'timing_sense' attribute between pin 'A' and 'S' in libcell 'fadd1' is 'neg_unate', but unateness determined from function is 'non_unate'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'A' and 'S' in libcell 'fadd1'.
+Info    : Mismatch in unateness between 'timing_sense' attribute and the function. [LBR-155]
+        : 'timing_sense' attribute between pin 'B' and 'S' in libcell 'hadd1' is 'pos_unate', but unateness determined from function is 'non_unate'.
+Info    : Mismatch in unateness between 'timing_sense' attribute and the function. [LBR-155]
+        : 'timing_sense' attribute between pin 'B' and 'S' in libcell 'hadd1' is 'neg_unate', but unateness determined from function is 'non_unate'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'B' and 'S' in libcell 'hadd1'.
+Info    : Mismatch in unateness between 'timing_sense' attribute and the function. [LBR-155]
+        : 'timing_sense' attribute between pin 'A' and 'S' in libcell 'hadd1' is 'pos_unate', but unateness determined from function is 'non_unate'.
+Info    : Mismatch in unateness between 'timing_sense' attribute and the function. [LBR-155]
+        : 'timing_sense' attribute between pin 'A' and 'S' in libcell 'hadd1' is 'neg_unate', but unateness determined from function is 'non_unate'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'A' and 'S' in libcell 'hadd1'.
+Info    : Setting the maximum print count of this message to 10 if information_level is less than 9. [LBR-161]
+        : To print all the warning messages, set the information_level to 9.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'S0' and 'Y' in libcell 'mux21'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'A1' and 'Y' in libcell 'xnor2'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'A0' and 'Y' in libcell 'xnor2'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'A1' and 'Y' in libcell 'xnor2_2x'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'A0' and 'Y' in libcell 'xnor2_2x'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'A1' and 'Y' in libcell 'xor02'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'A0' and 'Y' in libcell 'xor02'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'A1' and 'Y' in libcell 'xor2_2x'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'A0' and 'Y' in libcell 'xor2_2x'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'S0' and 'Y' in libcell 'clock_mux21'.
+          INLINE_INFO: Skipping marking small hierarchies inline as the variable 'hdl_dissolve_primitive_instance_hierarchy_threshold' has not been set to a positive value.
+Info    : Elaborating Design. [ELAB-1]
+        : Elaborating top-level block 'uart_spi_bridge' from file '/home/l210/L210/work/Student/EC23I2006/vttd_capstone_project/05_synth/netlist_scan.v'.
+Info    : Unused module input port. [CDFG-500]
+        : Input port 'test_mode' is not used in module 'uart_spi_bridge' in file '/home/l210/L210/work/Student/EC23I2006/vttd_capstone_project/05_synth/netlist_scan.v' on line 14.
+        : (In port definition within the module, the input port is not used in any assignment statements or conditional expressions for decision statements.
+Info    : Done Elaborating Design. [ELAB-3]
+        : Done elaborating 'uart_spi_bridge'.
+Checking for analog nets...
+Check completed for analog nets.
+Checking for source RTL...
+Check completed for source RTL.
+Running Unified Mux Engine Tricks...
+Completed Unified Mux Engine Tricks
+--------------------------------------------------------
+| Trick             | Accepts | Rejects | Runtime (ms) | 
+--------------------------------------------------------
+| ume_constant_bmux |       0 |       0 |         0.00 | 
+--------------------------------------------------------
+Starting clip mux common data inputs [v1.0] (stage: post_elab, startdef: uart_spi_bridge, recur: true)
+Completed clip mux common data inputs (accepts: 0, rejects: 0, runtime: 0.000s)
+Starting clip the non-user hierarchies [v2.0] (stage: post_elab, startdef: uart_spi_bridge, recur: true)
+Completed clip the non-user hierarchies (accepts: 0, rejects: 0, runtime: 0.000s)
+        Applying wireload models.
+        Computing net loads.
+UM:   flow.cputime  flow.realtime  timing.setup.tns  timing.setup.wns  snapshot
+UM:*                                                                   elaborate
+@file(report_timing_modes.tcl) 35: file mkdir "$SYNTH_DIR/reports"
+@file(report_timing_modes.tcl) 40: puts "Evaluating Functional Mode SDC (sdc/func.sdc)..."
+Evaluating Functional Mode SDC (sdc/func.sdc)...
+@file(report_timing_modes.tcl) 41: read_sdc "$SYNTH_DIR/sdc/func.sdc"
+            Reading file '/home/l210/L210/work/Student/EC23I2006/vttd_capstone_project/05_synth/sdc/func.sdc'
+Statistics for commands executed by read_sdc:
+ "all_outputs"              - successful      1 , failed      0 (runtime  0.00)
+ "create_clock"             - successful      1 , failed      0 (runtime  0.00)
+ "current_design"           - successful      2 , failed      0 (runtime  0.00)
+ "get_clocks"               - successful      3 , failed      0 (runtime  0.00)
+ "get_ports"                - successful     12 , failed      0 (runtime  1.00)
+ "set_clock_transition"     - successful      1 , failed      0 (runtime  0.00)
+ "set_clock_uncertainty"    - successful      2 , failed      0 (runtime  0.00)
+ "set_false_path"           - successful      1 , failed      0 (runtime  0.00)
+ "set_input_delay"          - successful      4 , failed      0 (runtime  0.00)
+ "set_load"                 - successful      1 , failed      0 (runtime  0.00)
+ "set_max_fanout"           - successful      1 , failed      0 (runtime  0.00)
+ "set_max_transition"       - successful      1 , failed      0 (runtime  0.00)
+ "set_output_delay"         - successful      6 , failed      0 (runtime  0.00)
+read_sdc completed in 00:00:01 (hh:mm:ss)
+@file(report_timing_modes.tcl) 42: report_timing -max_paths 10 > "$SYNTH_DIR/reports/timing_func.rpt"
+        Applying wireload models.
+        Computing net loads.
+        Tracing clock networks.
+Info    : Multimode clock gating check is disabled. [TIM-1000]
+        Levelizing the circuit.
+        Computing delays.
+        Computing arrivals and requireds.
+@file(report_timing_modes.tcl) 47: puts "Evaluating Scan Shift Mode SDC (sdc/shift.sdc)..."
+Evaluating Scan Shift Mode SDC (sdc/shift.sdc)...
+@file(report_timing_modes.tcl) 48: read_sdc "$SYNTH_DIR/sdc/shift.sdc"
+Warning : Replacing existing clock definition. [TIM-101]
+        : The clock name is 'clk'
+        : A new clock has been defined with the same name as an existing clock.
+Info    : Replacing an existing timing exception with another. [TIM-304]
+        : Existing timing exception is 'path_groups/clk'.
+        : Existing exception had a name conflict with the newly created exception. The exception created at a later time is maintained.
+Info    : Removed object. [TUI-58]
+        : Removed external_delay 'external_delay:uart_spi_bridge/func.sdc_line_32'.
+Info    : Removed object. [TUI-58]
+        : Removed external_delay 'external_delay:uart_spi_bridge/func.sdc_line_37'.
+Info    : Removed object. [TUI-58]
+        : Removed external_delay 'external_delay:uart_spi_bridge/func.sdc_line_44'.
+Info    : Removed object. [TUI-58]
+        : Removed external_delay 'external_delay:uart_spi_bridge/func.sdc_line_48'.
+Info    : Removed object. [TUI-58]
+        : Removed external_delay 'external_delay:uart_spi_bridge/func.sdc_line_48_1_1'.
+Info    : Removed object. [TUI-58]
+        : Removed external_delay 'external_delay:uart_spi_bridge/func.sdc_line_48_2_1'.
+Info    : Removed object. [TUI-58]
+        : Removed external_delay 'external_delay:uart_spi_bridge/func.sdc_line_52'.
+Info    : Removed object. [TUI-58]
+        : Removed external_delay 'external_delay:uart_spi_bridge/func.sdc_line_52_3_1'.
+            Reading file '/home/l210/L210/work/Student/EC23I2006/vttd_capstone_project/05_synth/sdc/func.sdc'
+            Reading file '/home/l210/L210/work/Student/EC23I2006/vttd_capstone_project/05_synth/sdc/shift.sdc'
+Statistics for commands executed by read_sdc:
+ "all_outputs"              - successful      2 , failed      0 (runtime  0.00)
+ "create_clock"             - successful      1 , failed      0 (runtime  0.00)
+ "current_design"           - successful      2 , failed      0 (runtime  0.00)
+ "get_clocks"               - successful      3 , failed      0 (runtime  0.00)
+ "get_ports"                - successful      5 , failed      0 (runtime  0.00)
+ "set_case_analysis"        - successful      2 , failed      0 (runtime  0.00)
+ "set_clock_transition"     - successful      1 , failed      0 (runtime  0.00)
+ "set_clock_uncertainty"    - successful      2 , failed      0 (runtime  0.00)
+ "set_false_path"           - successful      1 , failed      0 (runtime  0.00)
+ "set_input_delay"          - successful      1 , failed      0 (runtime  0.00)
+ "set_load"                 - successful      1 , failed      0 (runtime  0.00)
+ "set_max_fanout"           - successful      1 , failed      0 (runtime  0.00)
+ "set_max_transition"       - successful      1 , failed      0 (runtime  0.00)
+ "set_output_delay"         - successful      1 , failed      0 (runtime  0.00)
+      Compressed 3 timing exceptions down to 2.
+read_sdc completed in 00:00:00 (hh:mm:ss)
+@file(report_timing_modes.tcl) 49: report_timing -max_paths 10 > "$SYNTH_DIR/reports/timing_shift.rpt"
+        Applying wireload models.
+        Computing net loads.
+        Tracing clock networks.
+        Levelizing the circuit.
+        Computing delays.
+        Computing arrivals and requireds.
+@file(report_timing_modes.tcl) 54: puts "Evaluating Scan Capture Mode SDC (sdc/capture.sdc)..."
+Evaluating Scan Capture Mode SDC (sdc/capture.sdc)...
+@file(report_timing_modes.tcl) 55: read_sdc "$SYNTH_DIR/sdc/capture.sdc"
+Warning : Replacing existing clock definition. [TIM-101]
+        : The clock name is 'clk'
+Info    : Replacing an existing timing exception with another. [TIM-304]
+        : Existing timing exception is 'path_groups/clk'.
+Info    : Removed object. [TUI-58]
+        : Removed external_delay 'external_delay:uart_spi_bridge/shift.sdc_line_30'.
+Info    : Removed object. [TUI-58]
+        : Removed external_delay 'external_delay:uart_spi_bridge/func.sdc_line_33'.
+Info    : Removed object. [TUI-58]
+        : Removed external_delay 'external_delay:uart_spi_bridge/shift.sdc_line_30_3_1'.
+Info    : Removed object. [TUI-58]
+        : Removed external_delay 'external_delay:uart_spi_bridge/func.sdc_line_38'.
+Info    : Removed object. [TUI-58]
+        : Removed external_delay 'external_delay:uart_spi_bridge/shift.sdc_line_31'.
+Info    : Removed object. [TUI-58]
+        : Removed external_delay 'external_delay:uart_spi_bridge/shift.sdc_line_31_3_1'.
+Info    : Removed object. [TUI-58]
+        : Removed external_delay 'external_delay:uart_spi_bridge/shift.sdc_line_31_4_1'.
+Info    : Removed object. [TUI-58]
+        : Removed external_delay 'external_delay:uart_spi_bridge/shift.sdc_line_31_5_1'.
+Info    : Removed object. [TUI-58]
+        : Removed external_delay 'external_delay:uart_spi_bridge/shift.sdc_line_31_6_1'.
+Info    : Removed object. [TUI-58]
+        : Removed external_delay 'external_delay:uart_spi_bridge/shift.sdc_line_31_7_1'.
+Info    : Removed object. [TUI-58]
+        : Removed external_delay 'external_delay:uart_spi_bridge/shift.sdc_line_31_8_1'.
+Info    : Removed object. [TUI-58]
+        : Removed external_delay 'external_delay:uart_spi_bridge/shift.sdc_line_31_9_1'.
+            Reading file '/home/l210/L210/work/Student/EC23I2006/vttd_capstone_project/05_synth/sdc/func.sdc'
+            Reading file '/home/l210/L210/work/Student/EC23I2006/vttd_capstone_project/05_synth/sdc/shift.sdc'
+            Reading file '/home/l210/L210/work/Student/EC23I2006/vttd_capstone_project/05_synth/sdc/capture.sdc'
+Statistics for commands executed by read_sdc:
+ "all_outputs"              - successful      3 , failed      0 (runtime  0.00)
+ "create_clock"             - successful      1 , failed      0 (runtime  0.00)
+ "current_design"           - successful      2 , failed      0 (runtime  0.00)
+ "get_clocks"               - successful      3 , failed      0 (runtime  0.00)
+ "get_ports"                - successful      8 , failed      0 (runtime  0.00)
+ "set_case_analysis"        - successful      2 , failed      0 (runtime  0.00)
+ "set_clock_transition"     - successful      1 , failed      0 (runtime  0.00)
+ "set_clock_uncertainty"    - successful      2 , failed      0 (runtime  0.00)
+ "set_false_path"           - successful      1 , failed      0 (runtime  0.00)
+ "set_input_delay"          - successful      4 , failed      0 (runtime  0.00)
+ "set_load"                 - successful      1 , failed      0 (runtime  0.00)
+ "set_max_fanout"           - successful      1 , failed      0 (runtime  0.00)
+ "set_max_transition"       - successful      1 , failed      0 (runtime  0.00)
+ "set_output_delay"         - successful      2 , failed      0 (runtime  0.00)
+      Compressed 3 timing exceptions down to 2.
+read_sdc completed in 00:00:00 (hh:mm:ss)
+@file(report_timing_modes.tcl) 56: report_timing -max_paths 10 > "$SYNTH_DIR/reports/timing_capture.rpt"
+        Applying wireload models.
+        Computing net loads.
+        Tracing clock networks.
+        Levelizing the circuit.
+        Computing delays.
+        Computing arrivals and requireds.
+@file(report_timing_modes.tcl) 58: puts "======================================================================"
+======================================================================
+@file(report_timing_modes.tcl) 59: puts "  All 3 SDC Timing Modes Generated Successfully by Genus!"
+  All 3 SDC Timing Modes Generated Successfully by Genus!
+@file(report_timing_modes.tcl) 60: puts "======================================================================"
+======================================================================
+@file(report_timing_modes.tcl) 61: exit
+Normal exit.
